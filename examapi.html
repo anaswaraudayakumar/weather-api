@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+  <!-- input  -->
+  <div class="container mt-5 text-center ">
+    <h1>Enter your City Name</h1>
+    <div class="row justify-content-center">
+      <div>
+        <div class="input-group">
+          <input id="inputData" type="text" placeholder="City Name" class="form-control">
+          <button onclick="getcity()" class="btn btn-primary">Get Weather</button>
+        </div class="input-group">
+      </div>
+    </div>
+  </div>
+  <!-- table  -->
+  
+    <table class="table table-primary table-striped justify-content-center mt-4">
+      <thead>
+        <tr>
+          <th scope="col">City Name</th>
+          <th scope="col">Temprature </th>
+          <th scope="col">Weather Condition</th>
+          <th scope="col">Humidity</th>
+          <th scope="col">Wind Speed</th>
+        </tr>
+        
+      </thead>
+      <tbody  id="result">
+
+      </tbody>
+    </table>
+
+  
+  
+</body>
+<script>
+  const getcity = () => {
+    const cityName = inputData.value
+    if (cityName) {
+      fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=8ac5c4d57ba6a4b3dfcf622700447b1e&units=metric`).then(response => {
+        console.log(response)
+        if (response.status == 200) {
+          response.json().then(data => {
+            console.log(data);
+            const iconcode=data.weather[0].icon
+            const iconurl=`https://openweathermap.org/img/wn/${iconcode}@2x.png`;
+            result.innerHTML += `
+           
+        <tr >
+        
+                  <td>${data.name}</td>
+                  <td>${data.main.temp} °C</td>
+                  <td>${data.weather[0].main}
+                    <img width="35px"src="${iconurl}" alt="">
+                    </td>
+                  <td>${data.main.humidity} %</td>
+                  <td>${data.wind.speed} m/s</td>
+  
+      </tr>
+      
+   
+            `
+            inputData.value = "";
+          })
+        }else{
+          alert("Oops!!! check another city ")
+        }
+      })
+
+    }
+    else {
+      alert("Your input is Empty")
+    }
+  }
+</script>
+
+</html>
